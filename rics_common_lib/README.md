@@ -2,7 +2,7 @@
 
 # Ric's Common Lib
 
-> **Vibe coded.** This mod was written with AI coding assistants under the direction of theRickestRic27. It is tested as described in the test notes of this README and comes with no warranty (MIT License). Read the code before you trust it.
+> **DISCLAIMER!: VIBE-CODED.** This mod was written with AI coding assistants under the direction of theRickestRic27. It is tested as described in the test notes of this README and comes with no warranty (MIT License). Read the code before you trust it.
 
 Small shared library for **Ric's other mods**. No gameplay. Version **1.0.0**.
 
