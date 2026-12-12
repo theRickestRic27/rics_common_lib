@@ -4,24 +4,36 @@
 
 > **Vibe coded.** This mod was written with AI coding assistants under the direction of theRickestRic27. It is tested as described in the test notes of this README and comes with no warranty (MIT License). Read the code before you trust it.
 
-Shared Fabric **library** for Ric's Minecraft 26.3 mods. No gameplay items or blocks. Version **0.1.0**.
+Shared Fabric **library** for Ric's Minecraft 26.3 mods. No gameplay items or blocks. Version **0.1.1**.
 
-Jar: `releases/rics-common-lib-0.1.0-fabric-26.3.jar`  
-Source: `releases/sources/rics-common-lib-0.1.0-source.zip`
+Jar: `releases/rics-common-lib-0.1.1-fabric-26.3.jar`  
+Source: `releases/sources/rics-common-lib-0.1.1-source.zip`
 
 ## Install
 
-Requires Fabric Loader 0.20.1+, Fabric API, Java 25, Minecraft 26.3. Put the jar in `mods/` together with any Ric mod that lists `depends.rics_common_lib`.
+Requires Fabric Loader 0.20.1+, Fabric API, Java 25, Minecraft 26.3. Put this jar in `mods/` together with any mod that lists `depends.rics_common_lib`.
 
-Mod Menu is optional; when it is present, config screens registered through this lib appear automatically.
+Players who only use Ric's gameplay mods get this jar as a **required dependency** (Modrinth / CurseForge will pull it when those mods declare it).
+
+Mod Menu is optional; when present, config screens registered through this lib appear automatically.
 
 ## How to use
 
-For **mod authors** (players only need the jar as a dependency of another mod).
+For **mod authors**. Players do not open a settings screen for this library.
+
+### Depend (Fabric)
+
+In `fabric.mod.json`:
+
+```json
+"depends": {
+  "rics_common_lib": ">=0.1.1"
+}
+```
+
+At build time, either put the jar on the compile classpath (local `releases/` or Modrinth Maven once published) or compile against the same sources. Runtime only needs the remapped jar in `mods/`.
 
 ### ConfigKeybinds (client)
-
-Register once from your client initializer:
 
 ```java
 ConfigKeybinds.registerOpenConfig(
@@ -30,17 +42,15 @@ ConfigKeybinds.registerOpenConfig(
     parent -> new ExampleConfigScreen(parent));
 ```
 
-This registers `key.<modId>.config` under category `<modId>:main`, opens the screen on key press, and publishes the same factory to Mod Menu (`getProvidedConfigScreenFactories`). You can drop your own `ModMenuApi` class and `modmenu` entrypoint when you migrate.
-
-Add a lang line: `"key.<modId>.config": "Open Ric's <Name> config"`.
+Registers `key.<modId>.config` under category `<modId>:main`, opens the screen on key press, and publishes the factory to Mod Menu (`getProvidedConfigScreenFactories`). Add lang: `"key.<modId>.config": "Open Ric's <Name> config"`.
 
 ### ConfigPanelLayout (client UI)
 
-`dev.rics.common_lib.ui.ConfigPanelLayout` — dark bevelled panel metrics, `drawBevelledPanel`, `fitContentWidth`, `buttonWidth`, `wrap`, `noteHeight`, `rowWidth`. Same behaviour as `scripts/config-screen/ConfigPanelLayout.java`.
+`dev.rics.common_lib.ui.ConfigPanelLayout` — dark bevelled panel metrics, `drawBevelledPanel`, `fitContentWidth`, `buttonWidth`, `wrap`, `noteHeight`, `rowWidth`.
 
 ### WorldConfigSync (common + client)
 
-Each mod keeps its own `CustomPacketPayload` + `StreamCodec`. Call from your **common** `ModInitializer` (before or after this lib's client entry; late client calls are attached too):
+Each mod keeps its own `CustomPacketPayload` + `StreamCodec`. Call from the common `ModInitializer`:
 
 ```java
 WorldConfigSync.register(MyConfigPacket.TYPE, MyConfigPacket.CODEC, new WorldConfigSync.Handler<>() {
@@ -54,24 +64,15 @@ WorldConfigSync.register(MyConfigPacket.TYPE, MyConfigPacket.CODEC, new WorldCon
 });
 ```
 
-Behaviour matches `config-sync-to-server.mdc`: operator-only Save, broadcast, JOIN push (not in singleplayer), client apply + reload local file on disconnect.
+Operator-only Save, JOIN push (not singleplayer), client apply + reload local file on disconnect. Not for client-only configs.
 
-Not for client-only configs (for example Seamless Loading Screen, Hurt Haptics).
+### Not in 0.1.x
 
-### Not in 0.1.0
-
-Digit-only `EditBox` helpers, Save/Defaults/Cancel row factory, and `JsonConfigFile` are planned for a later 0.x release.
-
-## Consumers (board)
-
-After 0.1.0, each consumer mod should add `"rics_common_lib": ">=0.1.0"` to `depends`, delete its local `ConfigPanelLayout` / keybind glue / config-sync clone, and call the APIs above. This library does not edit those mods.
+Digit EditBox helpers, Save/Defaults/Cancel row factory, and `JsonConfigFile` are planned for a later 0.x (board N-common-plan-0.2, deferred until after this public 0.1.x ship).
 
 ## Test notes
 
-Headless dedicated server: jar loads, no tick work when idle (library only registers receivers when consumers call `WorldConfigSync.register`).  
-MSPT: idle cost of this jar alone is not measurable beyond Fabric's own overhead; no per-tick loops until a consumer registers a keybind (then one `consumeClick` scan over registered keys).
-
-Not measured in this release: a full multi-mod Mod Menu + operator Save round-trip (that belongs to each consumer's release tests after they depend on this jar).
+Gradle build; jar contains MIT license file, icon, and the three API trees. Idle: no per-tick work until a consumer registers a keybind. Consumer in-game tests live with those mods.
 
 ## Build
 
@@ -83,3 +84,5 @@ gradlew.bat build
 ## License
 
 MIT, see LICENSE. Copyright (c) 2026 theRickestRic27.
+
+Third-party: the Mod Menu / project **icon** is an original composite (dark panel, outline text, skin head). The book silhouette was painted from the look of Minecraft's knowledge book for recognition only; Mojang textures are not redistributed as a separate item texture in this jar. Minecraft itself remains Mojang's. Mod Menu is an optional soft dependency (compileOnly) and is not bundled.

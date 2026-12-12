@@ -11,6 +11,6 @@ public final class RicsCommonLib implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Ric's Common Lib 0.1.0");
+        LOGGER.info("Ric's Common Lib 0.1.1");
     }
 }
