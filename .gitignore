@@ -1,0 +1,29 @@
+# Build
+rics_common_lib/build/
+rics_common_lib/.gradle/
+.stage-*/
+
+# Logs
+logs/
+*.log
+*.log.gz
+
+# Jars and zips live in workspace releases/
+*.jar
+*.zip
+!rics_common_lib/gradle/wrapper/gradle-wrapper.jar
+
+# Test runtime
+test-env/server/
+test-env/client/
+test-env/logs/
+
+# Local / credentials
+server.local.json
+*.local.json
+
+# IDE
+.idea/
+*.iml
+.vscode/
+run/

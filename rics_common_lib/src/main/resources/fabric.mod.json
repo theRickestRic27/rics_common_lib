@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "rics_common_lib",
+  "name": "Ric's Common Lib",
+  "description": "Shared helpers for Ric's mods: config keybinds, Mod Menu screens, dark config panel layout, and world config sync (vibe coded).",
+  "authors": ["theRickestRic27"],
+  "license": "MIT",
+  "version": "0.1.0",
+  "environment": "*",
+  "icon": "assets/rics_common_lib/icon.png",
+  "contact": {
+    "homepage": "https://github.com/Ric-27/rics_common_lib",
+    "sources": "https://github.com/Ric-27/rics_common_lib",
+    "issues": "https://github.com/Ric-27/rics_common_lib/issues"
+  },
+  "entrypoints": {
+    "main": [
+      "dev.rics.common_lib.RicsCommonLib"
+    ],
+    "client": [
+      "dev.rics.common_lib.client.RicsCommonLibClient"
+    ],
+    "modmenu": [
+      "dev.rics.common_lib.client.CommonLibModMenu"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": ["library"]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+group = 'dev.rics.common_lib'
+version = '0.1.0-fabric-26.3'
+
+base {
+    archivesName = 'rics-common-lib'
+}
+
+repositories {
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.169.0+26.3'
+    // Optional: Mod Menu uses getProvidedConfigScreenFactories from this jar.
+    compileOnly 'com.terraformersmc:modmenu:22.0.0-rc.1'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_rics_common_lib" }
+    }
+}
