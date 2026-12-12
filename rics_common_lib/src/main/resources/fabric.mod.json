@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "id": "rics_common_lib",
   "name": "Ric's Common Lib",
-  "description": "Shared helpers for Ric's mods: config keybinds, Mod Menu screens, dark config panel layout, and world config sync (vibe coded).",
+  "description": "Small shared helpers for Ric's other mods (config keybinds, panels, world config sync) (vibe coded).",
   "authors": ["theRickestRic27"],
   "license": "MIT",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "environment": "*",
   "icon": "assets/rics_common_lib/icon.png",
   "contact": {
-    "homepage": "https://github.com/Ric-27/rics_common_lib",
-    "sources": "https://github.com/Ric-27/rics_common_lib",
-    "issues": "https://github.com/Ric-27/rics_common_lib/issues"
+    "homepage": "https://github.com/theRickestRic27/rics_common_lib",
+    "sources": "https://github.com/theRickestRic27/rics_common_lib",
+    "issues": "https://github.com/theRickestRic27/rics_common_lib/issues"
   },
   "entrypoints": {
     "main": [
